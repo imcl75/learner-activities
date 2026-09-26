@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This page has moved - Wallscourt Farm Academy</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f4f6f8;color:#222;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center}
+main{background:#fff;max-width:520px;margin:24px;padding:32px;border-radius:12px;border-top:6px solid #1798d3;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+h1{margin:0 0 12px;color:#0a0101;font-size:1.5rem}
+a{color:#1798d3;font-weight:700}
+.v{margin-top:24px;color:#aaa;font-size:.75rem}
+</style>
+</head>
+<body>
+<main>
+<h1>This page has moved</h1>
+<p id="m">This old page has been retired. The current tools are on the staff hub.</p>
+<p><a id="a" href="https://staff.wallscourt-farm-academy.co.uk/">Go to the Staff Tools hub</a></p>
+<div class="v">WFA-26.09.26a</div>
+</main>
+<script>
+/* Retired 26.09.26. The old tools here read and wrote Google Sheets that are no longer updated, so they were removed.
+   Where the tool still exists, this page sends you to the current version. */
+var MAP = {
+ "times-tables": "https://staff.wallscourt-farm-academy.co.uk/times-tables/index.html",
+ "times-tables-bingo": "https://games.wallscourt-farm-academy.co.uk/times-tables-bingo/index.html",
+ "mastering-number": "https://games.wallscourt-farm-academy.co.uk/mastering-number/index.html",
+ "phonics-alien": "https://games.wallscourt-farm-academy.co.uk/phonics-alien/index.html"
+};
+var EXACT = {};
+var DEFAULT_TARGET = null;
+(function () {
+  var p = decodeURIComponent(location.pathname).split('/').slice(2).join('/');
+  var first = p.split('/')[0];
+  var target = EXACT[p] || MAP[first] || DEFAULT_TARGET;
+  if (target) {
+    document.getElementById('m').textContent = 'Taking you to the current version...';
+    document.getElementById('a').href = target;
+    document.getElementById('a').textContent = 'Open the current version';
+    location.replace(target);
+  }
+})();
+</script>
+</body>
+</html>
